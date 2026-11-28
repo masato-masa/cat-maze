@@ -97,13 +97,12 @@
   cursor: pointer;
 }
 
-/* 盤の上には 3 段の高さがある。
-     動かせるピース = 落ち影で浮いている（盤に置いてある駒）
-     固定ピース     = 影が無く平ら（盤に埋め込まれている）
+/* 動かせるかどうかは「厚み」の有無だけで示す。
+     動かせるピース = 下に 2px の硬い縁（置かれた駒の厚み。ぼかし影は使わない）
+     固定ピース     = 縁が無く平ら（盤に埋め込まれている）
      穴             = 内側の影で凹んでいる（.grid-cell.hole）
-   色の濃淡だけで分けていた頃は、--tile と --tile-fixed の差がわずかで
-   見分けがつかなかった。高さなら明暗どちらのテーマでも同じように効く。
-   タイル同士には 6px の隙間があるので、落ち影がそこに落ちて浮きが分かる。 */
+   四隅の鋲は外した。形の手がかりを 1 つに絞り、盤面の点を 1 面あたり
+   最大 4×固定数 だけ減らす。 */
 .tile-visual {
   position: relative;
   display: block;
@@ -118,22 +117,6 @@
 .tile-visual.tile-fixed {
   background: var(--tile-fixed);
   box-shadow: none;
-}
-
-/* 固定マスの四隅に鋲を打つ。盤に留められていることを、色の濃淡ではなく
-   形で示す。道は中心から辺の中央へ伸びるので四隅は必ず空いていて、
-   鋲を置いても道と重ならない。形の手がかりなので明暗どちらでも効く。 */
-.tile-visual.tile-fixed::before {
-  content: '';
-  position: absolute;
-  inset: 14%;
-  border-radius: 2px;
-  background:
-    radial-gradient(circle at 0 0, var(--stud) 0 13%, transparent 14%),
-    radial-gradient(circle at 100% 0, var(--stud) 0 13%, transparent 14%),
-    radial-gradient(circle at 0 100%, var(--stud) 0 13%, transparent 14%),
-    radial-gradient(circle at 100% 100%, var(--stud) 0 13%, transparent 14%);
-  pointer-events: none;
 }
 
 .tile-road-svg {
