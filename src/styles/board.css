@@ -151,18 +151,18 @@
 }
 
 .tile-mark.tile-goal {
-  top: 22%;
-  left: 22%;
-  width: 56%;
-  height: 56%;
+  top: 19%;
+  left: 19%;
+  width: 62%;
+  height: 62%;
   animation: mark-breathe 3.6s ease-in-out infinite;
 }
 
 .tile-mark.tile-fish {
-  top: 30%;
-  left: 30%;
-  width: 40%;
-  height: 40%;
+  top: 26%;
+  left: 26%;
+  width: 48%;
+  height: 48%;
   animation: fish-float 2.8s ease-in-out infinite;
 }
 
@@ -272,7 +272,7 @@
 }
 
 .tile.slidable .tile-visual::after {
-  --tile-ring: inset 0 0 0 3px var(--accent);
+  --tile-ring: inset 0 0 0 2px var(--accent);
 }
 
 .tile.hinted .tile-visual::after {
