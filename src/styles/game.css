@@ -15,6 +15,22 @@
   font-size: 18px;
 }
 
+/* 幅 320px 級の端末では 3 つのピル（面・手数・さかな）が 1 行に入らず 2 行に
+   折り返し、さかなのある面だけ盤が下へずれていた。文字は 12px 未満にせず、
+   ピルの左右の余白と隙間だけ詰めて 1 行に収める。 */
+@media (max-width: 340px) {
+  .status-bar {
+    gap: 6px 4px;
+  }
+  .status-bar .stat {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  .status-bar .stat-label {
+    letter-spacing: 0;
+  }
+}
+
 .fish-pill {
   color: var(--fish);
 }
