@@ -128,14 +128,7 @@
   pointer-events: none;
 }
 
-/* 道は形（直線／カーブ／T字／十字）にかかわらず、常にこの1つの太さ・
-   縁取り色で描く。線幅は SVG 側の属性で与えている。 */
-.tile-road-outline line,
-.tile-road-outline circle {
-  stroke: var(--road-outline);
-  fill: var(--road-outline);
-}
-
+/* 道は形にかかわらず、常にこの 1 色・1 つの太さ（線幅は SVG 側）。縁取りは無い。 */
 .tile-road-fill line,
 .tile-road-fill circle {
   stroke: var(--road);
@@ -144,7 +137,6 @@
 
 
 
-.tile-road-outline line,
 .tile-road-fill line {
   stroke-linecap: round;
 }
