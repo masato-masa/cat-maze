@@ -40,7 +40,6 @@ export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => voi
         <div class="home">
           <div class="home-art">${catSvg()}</div>
           <h1 class="home-title">ねこめいろ</h1>
-          <p class="home-sub">道を動かしておうちへかえろう</p>
 
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">
