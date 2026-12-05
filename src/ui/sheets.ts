@@ -34,14 +34,14 @@ function openSheet(body: string, wire?: (root: HTMLElement, close: () => void) =
 }
 
 const HELP_RULES = [
-  'タイルを動かして道をつなぎ、ねこを おうちへ 帰します。',
-  '穴になっているマスへ、となりのタイルを滑らせて動かします。',
-  '道がつながっているマスにだけ ねこは歩けます。',
+  'タイルを動かして道をつなぎ、猫をおうちへ帰します。',
+  '穴になっているマスへ、隣のタイルを滑らせて動かします。',
+  '道がつながっているマスにだけねこは歩けます。',
   '魚を全部ひろって、少ない手数で帰るほど星が増えます。',
 ];
 
 const HELP_CONTROLS = [
-  'マスをタップ（または やじるしキー）で ねこが歩きます。',
+  'マスをタップ（またはやじるしキー）でねこが歩きます。',
   'タイルをスワイプすると、穴の方へ滑ります。',
 ];
 
@@ -49,7 +49,7 @@ export function openHelpSheet(): void {
   openSheet(
     `<h2 class="sheet-title">遊び方</h2>
      <ul class="help-list" style="list-style:none;padding-left:0"><li>タイルを滑らせて道をつなぎ、魚を集めながらねこを家へ帰します。</li></ul>
-     <button class="sheet-btn sheet-close" type="button">とじる</button>`,
+     <button class="sheet-btn sheet-close" type="button">閉じる</button>`,
   );
 }
 
@@ -66,7 +66,7 @@ export function openSettingsSheet(): void {
        <button class="switch bgm-toggle" type="button" role="switch"
                aria-checked="${isBgmOn()}" aria-label="BGM の入切"></button>
      </div>
-     <button class="sheet-btn sheet-close" type="button">とじる</button>`,
+     <button class="sheet-btn sheet-close" type="button">閉じる</button>`,
     (root) => {
       const toggle = root.querySelector<HTMLButtonElement>('.mute-toggle')!;
       toggle.addEventListener('click', () => {
@@ -101,9 +101,9 @@ export function openDevSheet({ store, refresh }: DevDeps): void {
     `<h2 class="sheet-title">テストツール</h2>
      <p class="dev-note">本番では使わない、動作確認用のボタンです。</p>
      <button class="sheet-row unlock-all" type="button">全ステージ開放</button>
-     <button class="sheet-row danger clear-all" type="button">きろくを ぜんぶ けす</button>
+     <button class="sheet-row danger clear-all" type="button">記録を全部消す</button>
      <p class="dev-status"></p>
-     <button class="sheet-link sheet-close" type="button">とじる</button>`,
+     <button class="sheet-link sheet-close" type="button">閉じる</button>`,
     (root) => {
       const status = root.querySelector<HTMLElement>('.dev-status')!;
 
@@ -115,9 +115,9 @@ export function openDevSheet({ store, refresh }: DevDeps): void {
       });
 
       root.querySelector('.clear-all')!.addEventListener('click', () => {
-        if (!window.confirm('きろくを ぜんぶ けしますか？')) return;
+        if (!window.confirm('記録を全部消しますか？')) return;
         store.clear();
-        status.textContent = 'きろくを消しました。';
+        status.textContent = '記録を消しました。';
         refresh();
       });
     },

@@ -19,7 +19,7 @@ export const W5: LevelDef[] = [
     catStart: [4, 3],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'さかなも おうちも ぜんぶ うごく',
+    hint: '魚もおうちも全部動く',
   },
   {
     id: 'W5-2',
@@ -36,7 +36,7 @@ export const W5: LevelDef[] = [
     catStart: [0, 1],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'ねこが のった まま うごかそう',
+    hint: '猫がのったまま動かそう',
   },
   {
     id: 'W5-3',
@@ -53,11 +53,11 @@ export const W5: LevelDef[] = [
     catStart: [1, 0],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'さかなは ねこが いるうちに ひろおう',
+    hint: '魚は猫がいるうちに拾おう',
   },
   {
     id: 'W5-4',
-    name: 'かぜのみち',
+    name: 'かぜの道',
     width: 5,
     height: 5,
     layout: [
@@ -70,7 +70,7 @@ export const W5: LevelDef[] = [
     catStart: [0, 3],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'あなを どこへ ながす？',
+    hint: '穴をどこへ流す？',
   },
   {
     id: 'W5-5',
@@ -87,7 +87,7 @@ export const W5: LevelDef[] = [
     catStart: [3, 0],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'ぜんぶ つかおう。このさきは ちょうせん',
+    hint: '全部使おう。この先は挑戦',
   },
   {
     id: 'W5-6',
@@ -104,6 +104,6 @@ export const W5: LevelDef[] = [
     catStart: [0, 1],
     optimalMoves: 7,
     parMoves: 9,
-    hint: 'ぜんぶ つかおう。このさきは ちょうせん',
+    hint: '全部使おう。この先は挑戦',
   },
 ];

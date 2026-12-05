@@ -17,7 +17,7 @@ export const WORLDS: World[] = [
   { id: 'W3', name: 'さかなつり', levels: W3 },
   { id: 'W4', name: 'うごくおうち', levels: W4 },
   { id: 'W5', name: 'やねのうえ', levels: W5 },
-  { id: 'W6', name: 'ちょうせん', levels: W6 },
+  { id: 'W6', name: '挑戦', levels: W6 },
   { id: 'W7', name: 'のりつぎ', levels: W7 },
 ];
 

@@ -7,7 +7,7 @@ import type { LevelDef } from '../core/types.ts';
 export const W3: LevelDef[] = [
   {
     id: 'W3-1',
-    name: 'さかな ひとつ',
+    name: '魚一つ',
     width: 5,
     height: 5,
     layout: [
@@ -20,11 +20,11 @@ export const W3: LevelDef[] = [
     catStart: [2, 2],
     optimalMoves: 3,
     parMoves: 5,
-    hint: 'さかなを ぜんぶ とってから おうちへ',
+    hint: '魚を全部取ってからおうちへ',
   },
   {
     id: 'W3-2',
-    name: 'とおまわり',
+    name: 'とお周り',
     width: 5,
     height: 5,
     layout: [
@@ -37,11 +37,11 @@ export const W3: LevelDef[] = [
     catStart: [4, 2],
     optimalMoves: 4,
     parMoves: 6,
-    hint: 'さかなの ほうが とおい ときも ある',
+    hint: '魚のほうが遠いときもある',
   },
   {
     id: 'W3-3',
-    name: 'ふたつの さかな',
+    name: '二つの魚',
     width: 5,
     height: 5,
     layout: [
@@ -54,11 +54,11 @@ export const W3: LevelDef[] = [
     catStart: [0, 2],
     optimalMoves: 4,
     parMoves: 6,
-    hint: 'いしの うえの さかなは うごかない',
+    hint: '石のうえの魚は動かない',
   },
   {
     id: 'W3-4',
-    name: 'よりみち',
+    name: '寄り道',
     width: 5,
     height: 5,
     layout: [
@@ -71,11 +71,11 @@ export const W3: LevelDef[] = [
     catStart: [2, 2],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'どちらの さかなを さきに とる？',
+    hint: 'どちらの魚を先にとる？',
   },
   {
     id: 'W3-5',
-    name: 'はこんで つる',
+    name: 'はこんでつる',
     width: 5,
     height: 5,
     layout: [
@@ -88,7 +88,7 @@ export const W3: LevelDef[] = [
     catStart: [1, 2],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'はこばれる てが ちかみち に なる',
+    hint: '運ばれるてが近道になる',
   },
   {
     id: 'W3-6',
@@ -105,6 +105,6 @@ export const W3: LevelDef[] = [
     catStart: [2, 1],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'さかな みっつ。じゅんばんを かんがえて',
+    hint: '魚三つ。順番を考えて',
   },
 ];

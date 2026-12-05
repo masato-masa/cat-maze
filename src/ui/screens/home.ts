@@ -25,11 +25,11 @@ export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => voi
     const best = store.endlessBest();
     // まだ遊べない「きょうの めいろ」「むげん」は出さない（鍵つきの灰色ボタンは画面のノイズ）。
     const endlessNote = best > 0
-        ? `${best} めんまで クリア`
-        : 'めいろが どこまでも つづく';
+        ? `${best} めんまでクリア`
+        : 'めいろがどこまでも続く';
     const dailyNote = dailyDone
-        ? `きょうは クリア! ${'★'.repeat(store.getStars(today))}`
-        : 'まいにち ちがう めいろが でるよ';
+        ? `きょうはクリア! ${'★'.repeat(store.getStars(today))}`
+        : '毎日違う迷路が出るよ';
 
     root.innerHTML = `
       <div class="app app-home home-screen">
@@ -40,16 +40,16 @@ export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => voi
         <div class="home">
           <div class="home-art">${catSvg()}</div>
           <h1 class="home-title">ねこめいろ</h1>
-          <p class="home-sub">みちを うごかして おうちへ かえろう</p>
+          <p class="home-sub">道を動かしておうちへかえろう</p>
 
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">
-              ${started ? 'つづきから' : 'はじめる'}
+              ${started ? '続きから' : '始める'}
             </button>
-            <button class="home-btn select-btn" type="button">ステージを えらぶ</button>
+            <button class="home-btn select-btn" type="button">ステージを選ぶ</button>
             ${dailyOpen ? `
             <button class="home-btn daily-btn${dailyDone ? ' done' : ''}" type="button">
-              きょうの めいろ
+              今日のめいろ
               <span class="home-btn-sub">${dailyNote}</span>
             </button>
             <button class="home-btn daily-btn endless-btn" type="button">
@@ -59,7 +59,7 @@ export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => voi
             ` : ''}
           </div>
 
-          <p class="home-progress">★ ${total} / ${ALL_LEVELS.length * 3}${days > 0 ? ` ・ きょうの めいろ ${days} 日` : ''}</p>
+          <p class="home-progress">★ ${total} / ${ALL_LEVELS.length * 3}${days > 0 ? ` ・ 今日のめいろ ${days} 日` : ''}</p>
         </div>
 
         <button class="dev-pill" type="button">テスト用</button>

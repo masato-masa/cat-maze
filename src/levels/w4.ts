@@ -8,7 +8,7 @@ import type { LevelDef } from '../core/types.ts';
 export const W4: LevelDef[] = [
   {
     id: 'W4-1',
-    name: 'おうちが うごく',
+    name: 'おうちが動く',
     width: 5,
     height: 5,
     layout: [
@@ -21,11 +21,11 @@ export const W4: LevelDef[] = [
     catStart: [3, 0],
     optimalMoves: 2,
     parMoves: 4,
-    hint: 'おうちも うごかせる！',
+    hint: 'おうちも動かせる！',
   },
   {
     id: 'W4-2',
-    name: 'むかえに いく',
+    name: 'むかえにいく',
     width: 5,
     height: 5,
     layout: [
@@ -38,11 +38,11 @@ export const W4: LevelDef[] = [
     catStart: [2, 3],
     optimalMoves: 3,
     parMoves: 5,
-    hint: 'ねこが いくか、おうちを よぶか',
+    hint: '猫が行くか、おうちを呼ぶか',
   },
   {
     id: 'W4-3',
-    name: 'ひきよせる',
+    name: '引き寄せる',
     width: 5,
     height: 5,
     layout: [
@@ -55,11 +55,11 @@ export const W4: LevelDef[] = [
     catStart: [2, 3],
     optimalMoves: 4,
     parMoves: 6,
-    hint: 'おうちの すじを そろえてから おす',
+    hint: 'おうちの筋を揃えてから押す',
   },
   {
     id: 'W4-4',
-    name: 'いえを はこぶ',
+    name: 'いえを運ぶ',
     width: 5,
     height: 5,
     layout: [
@@ -72,11 +72,11 @@ export const W4: LevelDef[] = [
     catStart: [0, 3],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'いちど とおざけてから ひきよせる ことも ある',
+    hint: '一度遠ざけてから引き寄せることもある',
   },
   {
     id: 'W4-5',
-    name: 'いっしょに',
+    name: '一緒に',
     width: 5,
     height: 5,
     layout: [
@@ -89,11 +89,11 @@ export const W4: LevelDef[] = [
     catStart: [3, 4],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'ねこも おうちも うごく',
+    hint: '猫もおうちも動く',
   },
   {
     id: 'W4-6',
-    name: 'おおいそぎ',
+    name: '大いそぎ',
     width: 5,
     height: 5,
     layout: [
@@ -106,6 +106,6 @@ export const W4: LevelDef[] = [
     catStart: [2, 1],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'いちばん みじかい みちを さがそう',
+    hint: '一番短いみちを探そう',
   },
 ];

@@ -118,7 +118,7 @@ export function dailyLevel(id: string, attempts = ATTEMPTS): LevelDef {
   const wrap = (def: LevelDef, optimal: number): LevelDef => ({
     ...def,
     id,
-    name: 'きょうの めいろ',
+    name: '今日のめいろ',
     optimalMoves: optimal,
     parMoves: optimal + 2,
     hint: undefined,

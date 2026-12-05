@@ -7,7 +7,7 @@ import type { LevelDef } from '../core/types.ts';
 export const W6: LevelDef[] = [
   {
     id: 'W6-1',
-    name: 'ちょうせん',
+    name: '挑戦',
     width: 5,
     height: 5,
     layout: [
@@ -20,7 +20,7 @@ export const W6: LevelDef[] = [
     catStart: [2, 3],
     optimalMoves: 9,
     parMoves: 11,
-    hint: 'ここから ほんとうに かんがえる',
+    hint: 'ここから本当に考える',
   },
   {
     id: 'W6-2',
@@ -37,11 +37,11 @@ export const W6: LevelDef[] = [
     catStart: [1, 4],
     optimalMoves: 10,
     parMoves: 12,
-    hint: 'ひとつ まちがえると ちがう みちに',
+    hint: '一つ間違えると違うみちに',
   },
   {
     id: 'W6-3',
-    name: 'ひとふで',
+    name: '一筆',
     width: 5,
     height: 5,
     layout: [
@@ -54,7 +54,7 @@ export const W6: LevelDef[] = [
     catStart: [1, 3],
     optimalMoves: 10,
     parMoves: 12,
-    hint: 'さいしょの いってが だいじ',
+    hint: '最初の一手が大事',
   },
   {
     id: 'W6-4',
@@ -71,11 +71,11 @@ export const W6: LevelDef[] = [
     catStart: [2, 1],
     optimalMoves: 10,
     parMoves: 12,
-    hint: 'よみきった ひとだけが とどく',
+    hint: '読み切ったひとだけが届く',
   },
   {
     id: 'W6-5',
-    name: 'ほんとうの',
+    name: '本当の',
     width: 5,
     height: 5,
     layout: [
@@ -88,7 +88,7 @@ export const W6: LevelDef[] = [
     catStart: [2, 3],
     optimalMoves: 11,
     parMoves: 13,
-    hint: 'ぜんぶ つかって',
+    hint: '全部使って',
   },
   {
     id: 'W6-6',
@@ -105,6 +105,6 @@ export const W6: LevelDef[] = [
     catStart: [2, 1],
     optimalMoves: 11,
     parMoves: 13,
-    hint: 'さいごの ちょうせん',
+    hint: '最後の挑戦',
   },
 ];

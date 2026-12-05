@@ -41,7 +41,7 @@ export class CatSprite {
     this.el.style.setProperty('--flip', '1');
     this.img = document.createElement('img');
     this.img.className = 'cat-img';
-    this.img.alt = 'ねこ';
+    this.img.alt = '猫';
     this.img.draggable = false;
     this.el.append(this.img);
     this.paint();
@@ -103,5 +103,5 @@ export class CatSprite {
 
 /** タイトル画面の猫。盤の上ではないので位置も向きも持たない、ただの 1 枚絵。 */
 export function catSvg(): string {
-  return `<img class="cat-img" src="${SRC.normal}" alt="ねこ" />`;
+  return `<img class="cat-img" src="${SRC.normal}" alt="猫" />`;
 }

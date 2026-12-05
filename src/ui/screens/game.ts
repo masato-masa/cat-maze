@@ -51,7 +51,7 @@ export function renderGameScreen(
   if (!def) {
     // 戻るボタンが無いと行き止まりになる（古いリンクや保存の番号から来たとき）。
     root.innerHTML =
-      '<p class="notice">そのステージは ありません</p><div class="notice"><button class="sheet-btn" type="button">ホームへ もどる</button></div>';
+      '<p class="notice">そのステージはありません</p><div class="notice"><button class="sheet-btn" type="button">ホームへ戻る</button></div>';
     const back = () => deps.go({ screen: 'home' });
     root.querySelector('button')!.addEventListener('click', back);
     return () => {};
@@ -70,11 +70,11 @@ export function renderGameScreen(
 
   root.innerHTML = `
     <div class="app app-game game-screen">
-      <!-- 行 1 はナビゲーションだけ。手数・さいたん・魚は必ず行 2 に置く。 -->
+      <!-- 行 1 はナビゲーションだけ。手数・最短・魚は必ず行 2 に置く。 -->
       <header class="header">
         <div class="header-row">
           <div class="header-left">
-            <button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button>
+            <button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button>
           </div>
           <h1 class="title">${def.name}</h1>
           <!-- 並びは ? が左、設定が右。4 つのゲームで同じにしてある。 -->
@@ -89,9 +89,9 @@ export function renderGameScreen(
             <span class="stat-label">${placeLabel}</span>
           </span>
           <span class="stat">
-            <span class="stat-label">てすう</span>
+            <span class="stat-label">手数</span>
             <span class="stat-num moves">0</span>
-            <span class="stat-label">さいたん ${def.optimalMoves}</span>
+            <span class="stat-label">最短 ${def.optimalMoves}</span>
           </span>
           <span class="stat fish-pill" hidden><span class="fish-count"></span></span>
         </div>
@@ -100,13 +100,13 @@ export function renderGameScreen(
       <div class="board-wrap"><div class="board-root"></div></div>
 
       <p class="controls-line">
-        <span class="ctl"><b>タップ / やじるし</b> ねこが あるく</span>
-        <span class="ctl"><b>スワイプ</b> タイルを うごかす</span>
+        <span class="ctl"><b>タップ / やじるし</b>猫が歩く</span>
+        <span class="ctl"><b>スワイプ</b>タイルを動かす</span>
       </p>
 
       <footer class="footer">
-        <button class="tool undo-btn" type="button" aria-label="もどす">${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="tool undo-btn" type="button" aria-label="戻す">${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
 
@@ -117,8 +117,8 @@ export function renderGameScreen(
           <div class="stars"></div>
           <p class="message-moves"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージせんたく</button>
           </div>
         </div>
@@ -216,7 +216,7 @@ export function renderGameScreen(
     undoBtn.disabled = !session.canUndo;
     if (s.fishTotal > 0) {
       fishPill.hidden = false;
-      fishCount.textContent = `さかな ${s.fishTaken} / ${s.fishTotal}`;
+      fishCount.textContent = `魚 ${s.fishTaken} / ${s.fishTotal}`;
     } else {
       fishPill.hidden = true;
     }
@@ -275,7 +275,7 @@ export function renderGameScreen(
       if (i < stars) clearTimers.push(window.setTimeout(() => play('fish', 1 + i * 0.12), 260 + i * STAR_STEP_MS));
     }
     q('.message-moves').textContent =
-      stars === 3 ? `${moves} 手 — さいたん!` : `${moves} 手（さいたん ${def!.optimalMoves}）`;
+      stars === 3 ? `${moves} 手 — 最短!` : `${moves} 手（最短 ${def!.optimalMoves}）`;
     const next = nextLevelId(def!.id);
     q<HTMLButtonElement>('.next-btn').hidden = next === null;
     message.hidden = false;

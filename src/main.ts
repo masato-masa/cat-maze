@@ -38,7 +38,7 @@ router.onChange((route) => {
       // むげんの面は Worker で作るので、まだなら「つくっています」を出して待つ。
       const id = route.levelId;
       if (isEndlessId(id) && !hasCachedLevel(id)) {
-        app.innerHTML = '<p class="notice">めいろを つくっています…</p>';
+        app.innerHTML = '<p class="notice">迷路を作っています…</p>';
         let gone = false;
         cleanup = () => {
           gone = true;

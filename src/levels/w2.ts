@@ -7,7 +7,7 @@ import type { LevelDef } from '../core/types.ts';
 export const W2: LevelDef[] = [
   {
     id: 'W2-1',
-    name: 'いしのかべ',
+    name: '石のかべ',
     width: 4,
     height: 4,
     layout: [
@@ -19,11 +19,11 @@ export const W2: LevelDef[] = [
     catStart: [1, 0],
     optimalMoves: 3,
     parMoves: 5,
-    hint: 'いしは うごかせない。おせる むきが かぎられる',
+    hint: '石は動かせない。おせるむきが限られる',
   },
   {
     id: 'W2-2',
-    name: 'うごかない いし',
+    name: '動かないいし',
     width: 4,
     height: 4,
     layout: [
@@ -35,7 +35,7 @@ export const W2: LevelDef[] = [
     catStart: [2, 0],
     optimalMoves: 3,
     parMoves: 5,
-    hint: 'ねこごと はこばれる てを さがそう',
+    hint: '猫ごと運ばれるてを探そう',
   },
   {
     id: 'W2-3',
@@ -51,7 +51,7 @@ export const W2: LevelDef[] = [
     catStart: [1, 1],
     optimalMoves: 4,
     parMoves: 6,
-    hint: 'あなを どの すじへ もっていく？',
+    hint: '穴をどの筋へもっていく？',
   },
   {
     id: 'W2-4',
@@ -68,7 +68,7 @@ export const W2: LevelDef[] = [
     catStart: [4, 1],
     optimalMoves: 4,
     parMoves: 6,
-    hint: 'ばんめんが ひろくなった。まず あなを みる',
+    hint: '盤面が広くなった。まず穴をみる',
   },
   {
     id: 'W2-5',
@@ -85,7 +85,7 @@ export const W2: LevelDef[] = [
     catStart: [2, 3],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'したの れつは ぜんぶ いし。うえで くみたてる',
+    hint: 'したの列は全部いし。うえで組み立てる',
   },
   {
     id: 'W2-6',
@@ -102,6 +102,6 @@ export const W2: LevelDef[] = [
     catStart: [0, 3],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'ねこを はこびながら みちを つくる',
+    hint: '猫をはこびながらみちを作る',
   },
 ];

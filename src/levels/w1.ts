@@ -7,7 +7,7 @@ import type { LevelDef } from '../core/types.ts';
 export const W1: LevelDef[] = [
   {
     id: 'W1-1',
-    name: 'はじめの いっぽ',
+    name: '最初の一歩',
     width: 4,
     height: 4,
     // 押せるのは真ん中の行だけ。押すと道がつながる、それだけを教える。
@@ -20,7 +20,7 @@ export const W1: LevelDef[] = [
     catStart: [1, 0],
     optimalMoves: 1,
     parMoves: 3,
-    hint: 'タイルを おすと みちが つながるよ',
+    hint: 'タイルを押すと道がつながるよ',
   },
   {
     id: 'W1-2',
@@ -38,11 +38,11 @@ export const W1: LevelDef[] = [
     catStart: [1, 0],
     optimalMoves: 1,
     parMoves: 3,
-    hint: 'あるけない ときは ねこごと うごかそう',
+    hint: '歩けないときは猫ごと動かそう',
   },
   {
     id: 'W1-3',
-    name: 'ふたつ うごかす',
+    name: '二つ動かす',
     width: 4,
     height: 4,
     layout: [
@@ -54,11 +54,11 @@ export const W1: LevelDef[] = [
     catStart: [2, 2],
     optimalMoves: 2,
     parMoves: 4,
-    hint: 'はこばれてから みちを つなぐ',
+    hint: '運ばれてからみちをつなぐ',
   },
   {
     id: 'W1-4',
-    name: 'まわりみち',
+    name: '周りみち',
     width: 4,
     height: 4,
     layout: [
@@ -70,11 +70,11 @@ export const W1: LevelDef[] = [
     catStart: [2, 2],
     optimalMoves: 2,
     parMoves: 4,
-    hint: 'おすまえに どこに たつか かんがえよう',
+    hint: '押す前にどこに立つか考えよう',
   },
   {
     id: 'W1-5',
-    name: 'みっつの て',
+    name: '三つのて',
     width: 4,
     height: 4,
     layout: [
@@ -86,7 +86,7 @@ export const W1: LevelDef[] = [
     catStart: [3, 2],
     optimalMoves: 3,
     parMoves: 5,
-    hint: 'あなは かべにも なる。あなを どこへ うごかす？',
+    hint: '穴はかべにもなる。穴をどこへ動かす？',
   },
   {
     id: 'W1-6',
@@ -102,6 +102,6 @@ export const W1: LevelDef[] = [
     catStart: [1, 0],
     optimalMoves: 4,
     parMoves: 6,
-    hint: 'ならった ことを ぜんぶ つかおう',
+    hint: '習ったことを全部使おう',
   },
 ];

@@ -20,11 +20,11 @@ export const W7: LevelDef[] = [
     catStart: [0, 2],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'ねこが のったまま うごかして、また のせかえる',
+    hint: '猫がのったまま動かして、また載せ替える',
   },
   {
     id: 'W7-2',
-    name: 'ふたつの のりもの',
+    name: '二つののりもの',
     width: 5,
     height: 5,
     layout: [
@@ -37,11 +37,11 @@ export const W7: LevelDef[] = [
     catStart: [1, 2],
     optimalMoves: 5,
     parMoves: 7,
-    hint: 'ねこの のった タイルを ずらして、つぎの タイルへ',
+    hint: '猫ののったタイルをずらして、次のタイルへ',
   },
   {
     id: 'W7-3',
-    name: 'ぐるっと まわる',
+    name: 'ぐるっと回る',
     width: 5,
     height: 5,
     layout: [
@@ -54,11 +54,11 @@ export const W7: LevelDef[] = [
     catStart: [3, 1],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'のりもの を 2 かい つかう',
+    hint: 'のりものを 2 かい使う',
   },
   {
     id: 'W7-4',
-    name: 'さかなと のりつぎ',
+    name: '魚とのりつぎ',
     width: 5,
     height: 5,
     layout: [
@@ -71,11 +71,11 @@ export const W7: LevelDef[] = [
     catStart: [1, 0],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'さかなも わすれずに',
+    hint: '魚もわすれずに',
   },
   {
     id: 'W7-5',
-    name: 'ひとすじ',
+    name: 'ひと筋',
     width: 5,
     height: 5,
     layout: [
@@ -88,11 +88,11 @@ export const W7: LevelDef[] = [
     catStart: [2, 1],
     optimalMoves: 6,
     parMoves: 8,
-    hint: 'さいたんの てじゅんは ひとつだけ',
+    hint: '最短の手順は一つだけ',
   },
   {
     id: 'W7-6',
-    name: 'ながい のりつぎ',
+    name: '長いのりつぎ',
     width: 5,
     height: 5,
     layout: [
@@ -105,6 +105,6 @@ export const W7: LevelDef[] = [
     catStart: [3, 3],
     optimalMoves: 7,
     parMoves: 9,
-    hint: 'ながいけど おなじ こうりょう',
+    hint: 'ながいけど同じこうりょう',
   },
 ];

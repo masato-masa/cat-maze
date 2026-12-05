@@ -26,23 +26,23 @@ function draw(): void {
   console.log(`${def!.id}  ${def!.name}`);
   console.log('');
   console.log(renderBoard(s, { showReach: true }));
-  console.log(`てすう ${s.moves}   さいたん ${def!.optimalMoves}   さかな ${s.fishTaken}/${s.fishTotal}`);
+  console.log(`手数 ${s.moves}   最短 ${def!.optimalMoves}   魚 ${s.fishTaken}/${s.fishTotal}`);
   console.log(`おせるタイル  ${list}`);
   console.log('');
-  console.log('やじるし/WASD=あるく  1-9=おす  u=もどす  r=やりなおし  n=つぎ  q=おわり');
+  console.log('やじるし/WASD=歩く  1-9=押す  u=戻す  r=やり直し  n=次  q=終わり');
   if (def!.hint) console.log(`ヒント: ${def!.hint}`);
   if (message) console.log(`\n${message}`);
   if (s.cleared) {
     const stars = starsFor(def!, s.moves);
     console.log(`\n*** クリア! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}  ${s.moves} 手 ***`);
-    console.log('n をおすと つぎのステージへ');
+    console.log('n で次のステージへ');
   }
 }
 
 function goNext(): void {
   const next = def ? nextLevelId(def.id) : null;
   if (!next) {
-    console.log('\nぜんぶ クリア!');
+    console.log('\n全部クリア!');
     process.exit(0);
   }
   def = getLevel(next)!;
@@ -68,15 +68,15 @@ process.stdin.on('keypress', (_str, key: { name: string; ctrl: boolean }) => {
   if (dir !== undefined) {
     const before = session.current.cat;
     session.walk(dir);
-    if (session.current.cat === before) message = 'そっちへは あるけない';
+    if (session.current.cat === before) message = 'そちらへは歩けない';
   } else if (/^[1-9]$/.test(key.name)) {
     const { targets } = renderTargets(session.current);
     const t = targets[Number(key.name) - 1];
     if (t) session.slide(t);
-    else message = 'その ばんごうの タイルは ない';
+    else message = 'その番号のタイルはない';
   } else if (key.name === 'u') {
     if (session.canUndo) session.undo();
-    else message = 'もどせる てが ない';
+    else message = '戻せる手がない';
   } else if (key.name === 'r') {
     session.reset();
   } else if (key.name === 'n') {
