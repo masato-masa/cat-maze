@@ -47,10 +47,8 @@ const HELP_CONTROLS = [
 
 export function openHelpSheet(): void {
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">${HELP_RULES.map((r) => `<li>${r}</li>`).join('')}</ul>
-     <h3 class="sheet-subtitle">操作</h3>
-     <ul class="help-list">${HELP_CONTROLS.map((r) => `<li>${r}</li>`).join('')}</ul>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>タイルを滑らせて道をつなぎ、魚を集めながらねこを家へ帰します。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }
