@@ -6,7 +6,7 @@ import { solve } from '../../src/solver/search.ts';
 
 const days = Array.from({ length: 30 }, (_, i) => dailyId(new Date(2026, 10, 1 + i)));
 
-describe('きょうの めいろ', () => {
+describe('今日のめいろ', () => {
   it('日付から ID を作る', () => {
     expect(dailyId(new Date(2026, 10, 1))).toBe('D-20261101');
     expect(isDailyId('D-20261101')).toBe(true);
@@ -33,6 +33,6 @@ describe('きょうの めいろ', () => {
   });
 
   it('getLevel で開ける', () => {
-    expect(getLevel('D-20261101')?.name).toBe('きょうの めいろ');
+    expect(getLevel('D-20261101')?.name).toBe('今日のめいろ');
   });
 });

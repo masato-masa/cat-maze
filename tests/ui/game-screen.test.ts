@@ -115,7 +115,7 @@ describe('対局画面', () => {
     vi.useRealTimers();
   });
 
-  it('きょうの めいろも解けば記録され、「つぎへ」は出ない', async () => {
+  it('きょうのめいろも解けば記録され、「次へ」は出ない', async () => {
     const id = 'D-20261101';
     const def = getLevel(id)!;
     open(id);
@@ -154,7 +154,7 @@ describe('対局画面', () => {
     cleanup();
   });
 
-  it('やりなおしで最初から始められる', () => {
+  it('やり直しで最初から始められる', () => {
     open('W1-1');
     swipe(tile(1, 0));
     key('ArrowRight');
@@ -175,7 +175,7 @@ describe('対局画面', () => {
   it('魚を集めるステージでは残り数を出す', () => {
     open('W3-1');
     expect(q('.fish-pill').hidden).toBe(false);
-    expect(q('.fish-count').textContent).toMatch(/さかな 0 \/ \d/);
+    expect(q('.fish-count').textContent).toMatch(/魚 0 \/ \d/);
     cleanup();
   });
 
@@ -190,7 +190,7 @@ describe('対局画面', () => {
     const line = q('.controls-line').textContent!;
     expect(line).toContain('タップ');
     expect(line).toContain('スワイプ');
-    expect(line).toContain('あるく');
+    expect(line).toContain('歩く');
     cleanup();
   });
 
@@ -372,7 +372,7 @@ describe('クリアのカード', () => {
   });
 });
 
-describe('クリア後のやりなおし', () => {
+describe('クリア後のやり直し', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -382,7 +382,7 @@ describe('クリア後のやりなおし', () => {
   // いなかったため、リトライ後も猫が笑顔のまま固定され、scheduleBlink() は
   // mood === 'idle' のときしかまばたきしないので、その画面を離れるまで一度も
   // まばたきしなくなる欠陥だった。あわせて faceWest(false) も戻す必要がある。
-  it('やりなおすと笑顔で固定されず、向きも正面（東向き）に戻る', async () => {
+  it('やり直すと笑顔で固定されず、向きも正面（東向き）に戻る', async () => {
     const faceWestSpy = vi.spyOn(CatSprite.prototype, 'faceWest');
     open('W1-1');
     // W1-1 は 1 手（1 回のスライド）で解ける。ヒントの示すタイルを押してから
@@ -403,7 +403,7 @@ describe('クリア後のやりなおし', () => {
     cleanup();
   });
 
-  it('「もういちど」ボタンでも同様に戻る', async () => {
+  it('「もう一度」ボタンでも同様に戻る', async () => {
     open('W1-1');
     q<HTMLButtonElement>('.hint-btn').click();
     const hinted = root.querySelector<HTMLElement>('.tile.hinted')!;

@@ -183,7 +183,7 @@ describe('効果音の繋ぎ', () => {
   // 「もどる」だけは main.ts の router.onChange 経由の cleanup() 頼みだった。
   // hashchange は非同期なので、歩行中に「もどる」を押した直後は 0ms 遅延の
   // walk 音タイマーが cleanup より先に発火しうる理論上の競合窓があった。
-  it('歩行中に「もどる」（Escape）を押すと、残っている歩行音のタイマーも止まる', () => {
+  it('歩行中に「戻る」（Escape）を押すと、残っている歩行音のタイマーも止まる', () => {
     vi.useFakeTimers();
     try {
       open('W3-1');

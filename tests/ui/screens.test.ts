@@ -4,7 +4,7 @@ import { renderSelectScreen } from '../../src/ui/screens/select.ts';
 import { renderHomeScreen } from '../../src/ui/screens/home.ts';
 import { dailyId } from '../../src/levels/daily.ts';
 import { ProgressStore, mapKV } from '../../src/ui/storage.ts';
-import { ALL_LEVELS, WORLDS } from '../../src/levels/index.ts';
+import { ALL_LEVELS } from '../../src/levels/index.ts';
 import type { Route } from '../../src/ui/router.ts';
 
 let store: ProgressStore;
@@ -20,93 +20,80 @@ beforeEach(() => {
   went = null;
 });
 
-describe('ステージ選択画面', () => {
-  it('全ワールドと全ステージのカードを描く', () => {
-    renderSelectScreen(root, { store, go });
-    expect(root.querySelectorAll('.world')).toHaveLength(WORLDS.length);
-    expect(root.querySelectorAll('.level-card')).toHaveLength(ALL_LEVELS.length);
+describe('ステージ選択画面（ポップアップ）', () => {
+  const rows = (): NodeListOf<HTMLElement> => document.querySelectorAll<HTMLElement>('.stage-row');
+  beforeEach(() => {
+    document.body.innerHTML = '';
   });
 
-  it('最初は 1 つ目だけ解放されている', () => {
+  it('最初は解放済みの 1 つ目だけを出す', () => {
     renderSelectScreen(root, { store, go });
-    const cards = root.querySelectorAll('.level-card');
-    expect(cards[0]!.classList.contains('locked')).toBe(false);
-    expect(cards[1]!.classList.contains('locked')).toBe(true);
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]!.dataset.stage).toBe('W1-1');
   });
 
-  it('クリア済みのステージは星が点灯する', () => {
+  it('クリア済みのステージは肉球が付き、次の面が出る', () => {
     store.record('W1-1', 2, 4);
     renderSelectScreen(root, { store, go });
-    expect(root.querySelector('.level-card')!.querySelectorAll('.star.on')).toHaveLength(2);
+    expect(rows().length).toBeGreaterThanOrEqual(2);
+    const first = [...rows()].find((r) => r.dataset.stage === 'W1-1')!;
+    expect(first.dataset.cleared).toBe('true');
   });
 
-  it('★3 のカードには perfect が付く', () => {
-    store.record('W1-1', 3, 1);
+  it('解放済みの行を押すとそのステージへ行く', () => {
     renderSelectScreen(root, { store, go });
-    expect(root.querySelector('.level-card')!.classList.contains('perfect')).toBe(true);
-  });
-
-  it('解放済みのカードを押すとそのステージへ行く', () => {
-    renderSelectScreen(root, { store, go });
-    (root.querySelector('.level-card') as HTMLElement).click();
+    rows()[0]!.click();
     expect(went).toEqual({ screen: 'play', levelId: 'W1-1' });
   });
 
-  it('未解放のカードを押しても遷移しない', () => {
+  it('とじるでホームへ行く', () => {
     renderSelectScreen(root, { store, go });
-    (root.querySelectorAll('.level-card')[1] as HTMLElement).click();
-    expect(went).toBeNull();
-  });
-
-  it('もどるでホームへ行く', () => {
-    renderSelectScreen(root, { store, go });
-    (root.querySelector('.back-btn') as HTMLElement).click();
+    (document.querySelector('.sheet-close') as HTMLElement).click();
     expect(went).toEqual({ screen: 'home' });
   });
 
-  it('後始末するとクリックを受け付けなくなる', () => {
+  it('後始末するとポップアップが消える', () => {
     const cleanup = renderSelectScreen(root, { store, go });
     cleanup();
-    (root.querySelector('.level-card') as HTMLElement).click();
-    expect(went).toBeNull();
+    expect(rows()).toHaveLength(0);
   });
 });
 
 describe('ホーム画面', () => {
-  it('進捗が無ければ「はじめる」', () => {
+  it('進捗が無ければ「始める」', () => {
     renderHomeScreen(root, { store, go });
-    expect(root.querySelector('.resume-btn')!.textContent!.trim()).toBe('はじめる');
+    expect(root.querySelector('.resume-btn')!.textContent!.trim()).toBe('始める');
   });
 
-  it('本番の導線に「あそびかた」と「きろくをけす」を置かない', () => {
+  it('本番の導線に「遊び方」と「記録をけす」を置かない', () => {
     // ? はプレイ画面の右上へ、きろくをけすは右下の「テスト用」の中へ移した。
     renderHomeScreen(root, { store, go });
-    expect(root.textContent).not.toContain('あそびかた');
-    expect(root.textContent).not.toContain('きろくを けす');
+    expect(root.textContent).not.toContain('遊び方');
+    expect(root.textContent).not.toContain('記録を消す');
     expect(root.querySelector('.dev-pill')).not.toBeNull();
   });
 
-  it('進捗があれば「つづきから」で続きのステージへ行く', () => {
+  it('進捗があれば「続きから」で続きのステージへ行く', () => {
     store.record('W1-1', 3, 1);
     renderHomeScreen(root, { store, go });
-    expect(root.querySelector('.resume-btn')!.textContent!.trim()).toBe('つづきから');
+    expect(root.querySelector('.resume-btn')!.textContent!.trim()).toBe('続きから');
     (root.querySelector('.resume-btn') as HTMLElement).click();
     expect(went).toEqual({ screen: 'play', levelId: 'W1-2' });
   });
 
-  it('きょうの めいろ・むげんは W2 を終えるまで出さない', () => {
+  it('今日のめいろ・むげんは W2 を終えるまで出さない', () => {
     renderHomeScreen(root, { store, go });
     expect(root.querySelector('.daily-btn')).toBeNull();
     expect(went).toBeNull();
   });
 
-  it('W2 を終えると、きょうの めいろへ行ける。クリアした日数が出る', () => {
+  it('W2 を終えると、今日のめいろへ行ける。クリアした日数が出る', () => {
     store.record('W2-6', 2, 9);
     store.record('D-20261031', 3, 5);
     renderHomeScreen(root, { store, go });
     (root.querySelector('.daily-btn') as HTMLElement).click();
     expect(went).toEqual({ screen: 'play', levelId: dailyId() });
-    expect(root.querySelector('.home-progress')!.textContent).toContain('きょうの めいろ 1 日');
+    expect(root.querySelector('.home-progress')!.textContent).toContain('今日のめいろ 1 日');
     // 日替わりの星は本編の合計に入れない
     expect(root.querySelector('.home-progress')!.textContent).toContain(`★ 2 / `);
   });
@@ -115,7 +102,7 @@ describe('ホーム画面', () => {
     store.record('W2-6', 2, 9);
     store.record('E-1', 3, 2);
     renderHomeScreen(root, { store, go });
-    expect(root.querySelector('.endless-btn')!.textContent).toContain('1 めんまで クリア');
+    expect(root.querySelector('.endless-btn')!.textContent).toContain('1 めんまでクリア');
     (root.querySelector('.endless-btn') as HTMLElement).click();
     expect(went).toEqual({ screen: 'play', levelId: 'E-2' });
   });
@@ -129,7 +116,7 @@ describe('ホーム画面', () => {
     );
   });
 
-  it('きろくを けす は開発者メニューの中にあり、確認してから消す', () => {
+  it('記録を消すは開発者メニューの中にあり、確認してから消す', () => {
     store.record('W1-1', 3, 1);
     renderHomeScreen(root, { store, go });
     (root.querySelector('.dev-pill') as HTMLElement).click();
