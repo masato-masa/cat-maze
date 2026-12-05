@@ -2,7 +2,7 @@ import { canSlide, slideTargets } from '../../core/slide.ts';
 import { GameSession, canWalk, reachableSet, shortestPath } from '../../core/game.ts';
 import { starsFor } from '../../core/rules.ts';
 import { idx } from '../../core/board.ts';
-import { getLevel, nextLevelId, worldOf } from '../../levels/index.ts';
+import { getLevel, nextLevelId, worldOf, ALL_LEVELS } from '../../levels/index.ts';
 import { isDailyId } from '../../levels/daily.ts';
 import { endlessNumber, isEndlessId, tierNote } from '../../levels/endless.ts';
 import { ensureLevel } from '../../levels/loader.ts';
@@ -19,6 +19,9 @@ import { buzz, play } from '../sfx.ts';
 import type { Route } from '../router.ts';
 import type { ProgressStore } from '../storage.ts';
 
+
+/** 画面の見出し用: 全ステージを通した番号（1 始まり） */
+const stageNo = (id: string): number => ALL_LEVELS.findIndex((l) => l.id === id) + 1;
 /** "D-20261101" → "11/1"。 */
 function dailyLabel(id: string): string {
   return `${Number(id.slice(6, 8))}/${Number(id.slice(8, 10))}`;
@@ -59,7 +62,7 @@ export function renderGameScreen(
 
   const world = worldOf(levelId);
   const placeLabel = world
-    ? `${world.name} ${def.id}`
+    ? ''
     : isDailyId(def.id)
       ? dailyLabel(def.id)
       : isEndlessId(def.id)
@@ -76,7 +79,7 @@ export function renderGameScreen(
           <div class="header-left">
             <button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button>
           </div>
-          <h1 class="title">${def.name}</h1>
+          <h1 class="title">${world ? `ステージ ${stageNo(def.id)}` : placeLabel}</h1>
           <!-- 並びは ? が左、設定が右。4 つのゲームで同じにしてある。 -->
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
