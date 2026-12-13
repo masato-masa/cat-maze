@@ -20,8 +20,9 @@
 
 | 操作 | やること | 手数 |
 |---|---|---|
-| 矢印キー / WASD / スワイプ | 猫が歩く | **0手** |
-| タイルをタップ | 穴の方向へスライド | **1手** |
+| マスをタップ / 矢印キー・WASD | 猫がそのマスへ歩く | **0手** |
+| タイルをスワイプ | そのタイルを穴の方向へスライド | **1手** |
+| ヒント（電球） | 次に押す 1 枚が光る。崩しすぎて見つからないときは、やり直しボタンが揺れる | — |
 
 - 盤面には「穴」が1つある。穴は猫が通れない壁であり、同時にスライドの自由度そのもの。
 - 穴と同じ行・列のタイルは、まとめて穴の方向へ押せる。何枚動いても1手。
@@ -39,8 +40,15 @@
 | W3 さかなつり | 収集物とルートの順序 | 6 |
 | W4 うごくおうち | ゴールもスライドできる | 6 |
 | W5 やねのうえ | 総合 | 6 |
+| W6 挑戦 | 9〜11 手の長い面 | 6 |
+| W7 のりつぎ | 運ばれて乗り継ぐ | 6 |
 
-全30ステージ。すべてソルバーで最短手数を検証してある。
+全42ステージ（★合計 126）。すべてソルバーで最短手数を検証してある。
+
+W2 の最後まで進むと、ホームに 2 つのモードが開く。
+
+- **きょうの めいろ**: 日付から 1 日 1 問を作る（手作りの W3〜W5 を骨格に、日付のシードでかき混ぜる）
+- **むげん**: 番号から面を作り続ける。進むほど盤が大きく手数が長くなる
 
 ## 開発
 
@@ -93,6 +101,16 @@ src/
 3. 宣言した手数と実際の最短手数が違えば `MISMATCH` が出るので、実際の値に直すか盤面を作り直す
 
 `node --experimental-strip-types src/solver/cli.ts solve W3-4` で最短手順を確認できる。
+
+## Claude Code Game Studios
+
+2026-12-13 に [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) 1.3.0 を入れた（`.claude/`・`project.yaml`・`CLAUDE.md`）。
+設定は Web / rigor standard / automation autonomous。既存の実装から後付けした設計文書は次のとおり。
+
+- 企画: `design/gdd/game-concept.md`、システム一覧: `design/gdd/systems-index.md`
+- システム仕様: `design/gdd/slide-and-walk.md`・`stages-and-stars.md`・`daily-and-endless.md`・`play-screen-ui.md`
+- 現状分析と移行計画: `production/project-stage-report.md`・`docs/adoption-plan-2026-12-13.md`
+- レビュー: `design/gdd/reviews/`・`design/ux/`・`production/qa/`
 
 ## ドキュメント
 

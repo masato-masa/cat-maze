@@ -6,7 +6,7 @@ import { getLevel, nextLevelId, worldOf, ALL_LEVELS } from '../../levels/index.t
 import { isDailyId } from '../../levels/daily.ts';
 import { endlessNumber, isEndlessId, tierNote } from '../../levels/endless.ts';
 import { ensureLevel } from '../../levels/loader.ts';
-import { solveFrom } from '../../solver/search.ts';
+import { requestHint } from '../../solver/hint.ts';
 import { delta } from '../../core/conn.ts';
 import type { Dir } from '../../core/conn.ts';
 import type { Pos } from '../../core/types.ts';
@@ -103,8 +103,8 @@ export function renderGameScreen(
       <div class="board-wrap"><div class="board-root"></div></div>
 
       <p class="controls-line">
-        <span class="ctl"><b>タップ / やじるし</b>猫が歩く</span>
-        <span class="ctl"><b>スワイプ</b>タイルを動かす</span>
+        <span class="ctl"><b>タップ / やじるし</b> 猫が歩く</span>
+        <span class="ctl"><b>スワイプ</b> タイルを動かす</span>
       </p>
 
       <footer class="footer">
@@ -122,7 +122,7 @@ export function renderGameScreen(
           <div class="message-buttons">
             <button class="sheet-btn next-btn" type="button">次へ</button>
             <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
-            <button class="sheet-btn quiet select-btn" type="button">ステージせんたく</button>
+            <button class="sheet-btn quiet select-btn" type="button">ステージを選ぶ</button>
           </div>
         </div>
       </div>
@@ -286,6 +286,7 @@ export function renderGameScreen(
 
   function act(fn: () => void): void {
     hint = null;
+    cancelHintSearch();
     fn();
     draw();
   }
@@ -374,10 +375,49 @@ export function renderGameScreen(
   input.on('hint', () => showHint());
   input.bindPointer(boardRoot);
 
+  const hintBtn = q<HTMLButtonElement>('.hint-btn');
+  const retryBtn = q<HTMLButtonElement>('.retry-btn');
+  let hintSearching = false;
+  let cancelHint: () => void = () => {};
+
+  function setHintBusy(on: boolean): void {
+    hintSearching = on;
+    hintBtn.classList.toggle('busy', on);
+    if (on) hintBtn.setAttribute('aria-busy', 'true');
+    else hintBtn.removeAttribute('aria-busy');
+  }
+
+  function cancelHintSearch(): void {
+    if (!hintSearching) return;
+    cancelHint();
+    setHintBusy(false);
+  }
+
+  /** ヒントが見つからない（崩しすぎた）ときは、やり直しボタンを揺らして知らせる。
+      今までは何も起きず、押せていないように見えた。 */
+  function nudgeRetry(): void {
+    retryBtn.classList.remove('nudge');
+    void retryBtn.offsetWidth;
+    retryBtn.classList.add('nudge');
+    window.setTimeout(() => retryBtn.classList.remove('nudge'), 1100);
+    play('blocked');
+    buzz(20);
+  }
+
   function showHint(): void {
-    const sol = solveFrom(session.current, def!.optimalMoves + 3);
-    hint = sol && sol.length > 0 ? sol[0]! : null;
-    draw();
+    if (hintSearching || boardLocked()) return;
+    const s = session.current;
+    setHintBusy(true);
+    cancelHint = requestHint(s, def!.optimalMoves + 3, (first) => {
+      setHintBusy(false);
+      if (session.current.board !== s.board) return; // 探しているあいだに盤が変わった（歩くだけなら盤は同じ）
+      if (!first) {
+        nudgeRetry();
+        return;
+      }
+      hint = first;
+      draw();
+    });
   }
 
   q('.back-btn').addEventListener('click', () => {
@@ -396,7 +436,7 @@ export function renderGameScreen(
     message.hidden = true;
     act(() => session.reset());
   });
-  q('.hint-btn').addEventListener('click', () => showHint());
+  hintBtn.addEventListener('click', () => showHint());
   q('.next-btn').addEventListener('click', () => {
     const next = nextLevelId(def!.id);
     if (next) deps.go({ screen: 'play', levelId: next });
@@ -422,6 +462,7 @@ export function renderGameScreen(
 
   return () => {
     stopCatWalk();
+    cancelHintSearch();
     clearClearTimers();
     input.destroy();
     view.destroy();

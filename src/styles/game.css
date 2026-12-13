@@ -132,3 +132,44 @@
   gap: 8px;
   width: 100%;
 }
+
+/* ---- ヒント（2026-12-13） ----
+   探しているあいだはボタンを薄く脈打たせる（長い面では数秒かかる）。
+   見つからないときは、やり直しボタンを小さく揺らして「ここから始め直そう」を知らせる。文字は出さない。 */
+.tool.hint-btn.busy {
+  animation: hint-busy 900ms ease-in-out infinite;
+}
+
+@keyframes hint-busy {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.tool.retry-btn.nudge {
+  animation: retry-nudge 520ms ease-in-out 2;
+}
+
+@keyframes retry-nudge {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(14deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool.hint-btn.busy,
+  .tool.retry-btn.nudge {
+    animation: none;
+  }
+  .tool.retry-btn.nudge {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
