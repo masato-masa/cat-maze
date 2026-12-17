@@ -2,14 +2,14 @@ import { ALL_LEVELS } from '../../levels/index.ts';
 import { DAILY_UNLOCK_AFTER, dailyId } from '../../levels/daily.ts';
 import { endlessId } from '../../levels/endless.ts';
 import { catSvg } from '../cat-sprite.ts';
-import { iconGear } from '../icons.ts';
-import { openDevSheet, openSettingsSheet } from '../sheets.ts';
+import { iconGear, iconHelp } from '../icons.ts';
+import { openDevSheet, openHelpSheet, openSettingsSheet } from '../sheets.ts';
 import type { ScreenDeps } from './game.ts';
 
 /**
  * タイトル画面。「つづきから」を主ボタンにする。
  *
- * 「あそびかた」はここに置かない（? はプレイ画面の右上に集約した）。
+ * 右上の ? と設定はプレイ画面と同じ位置に置く（タイトルから始めてもボタンが動かない）。
  * 「きろくをけす」も本番の導線からは外し、右下の「テスト用」の中へ移した。
  */
 export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => void {
@@ -34,6 +34,7 @@ export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => voi
     root.innerHTML = `
       <div class="app app-home home-screen">
         <div class="home-top">
+          <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
           <button class="icon-btn settings-btn" type="button" aria-label="設定">${iconGear()}</button>
         </div>
 
@@ -75,6 +76,7 @@ export function renderHomeScreen(root: HTMLElement, deps: ScreenDeps): () => voi
     else if (t.closest('.select-btn')) deps.go({ screen: 'select' });
     else if (t.closest('.endless-btn:not([disabled])')) deps.go({ screen: 'play', levelId: endlessId(store.endlessBest() + 1) });
     else if (t.closest('.daily-btn:not([disabled])')) deps.go({ screen: 'play', levelId: dailyId() });
+    else if (t.closest('.help-btn')) openHelpSheet();
     else if (t.closest('.settings-btn')) openSettingsSheet();
     else if (t.closest('.dev-pill')) openDevSheet({ store, refresh: draw });
   };
